@@ -1,0 +1,127 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    direction:rtl;
+    font-family:'Amiri', serif;
+    height:100vh;
+    background:linear-gradient(to bottom,#0b3d2e,#061f17);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    position:relative;
+}
+
+
+.stars::before{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:gold;
+    box-shadow:
+    100px 200px gold,
+    300px 150px gold,
+    500px 300px gold,
+    700px 100px gold,
+    900px 250px gold,
+    1100px 350px gold;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Mosque silhouette */
+.mosque{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:200px;
+    background:radial-gradient(circle at 50% 100%, #d4af37 2%, transparent 3%),
+               linear-gradient(to top, #022d22 80%, transparent);
+    clip-path: polygon(
+        0% 100%, 0% 60%, 10% 60%, 15% 40%, 20% 60%, 30% 60%, 
+        35% 45%, 40% 60%, 50% 60%, 55% 35%, 60% 60%, 
+        70% 60%, 75% 45%, 80% 60%, 90% 60%, 100% 60%, 100% 100%
+    );
+    opacity:0.9;
+}
+
+/* Container */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    z-index:2;
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,0.05);
+    border:2px solid gold;
+    border-radius:30px;
+    padding:60px 50px;
+    text-align:center;
+    max-width:500px;
+    width:90%;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 60px rgba(212,175,55,0.5);
+}
+
+/* 3D Moon */
+.moon{
+    width:100px;
+    height:100px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #fff, #d4af37 70%);
+    box-shadow:0 0 40px gold;
+    animation:rotateMoon 6s linear infinite;
+}
+
+@keyframes rotateMoon{
+    0%{transform:rotateY(0deg);}
+    100%{transform:rotateY(360deg);}
+}
+
+/* Title */
+h1{
+    color:gold;
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+/* Text */
+p{
+    font-size:22px;
+    line-height:1.8;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .card{
+        padding:40px 25px;
+    }
+
+    h1{
+        font-size:38px;
+    }
+
+    p{
+        font-size:18px;
+    }
+
+    .moon{
+        width:70px;
+        height:70px;
+    }
+}
